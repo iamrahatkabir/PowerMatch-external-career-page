@@ -19,6 +19,12 @@ Hosting: the team's Vercel Pro account, deployed from GitHub.
 2. New fact learned → `docs/CONTEXT.md`. New decision / answered question → `docs/DECISIONS.md`.
 3. Keep entries terse. No duplicated info across files.
 
+## Deploy
+- GitHub: `iamrahatkabir/PowerMatch-external-career-page` (HTTPS, creds in macOS keychain; no `gh` CLI).
+- Vercel: project `power-match-external-career-page`, scope `ifty17s-projects`, production branch
+  `main` → every push to main deploys. URL: https://power-match-external-career-page.vercel.app
+- Vercel CLI is installed (`vercel ls power-match-external-career-page --scope ifty17s-projects`).
+
 ## Stack
 Next.js 16 (App Router, JavaScript, no TypeScript), React 19, `@vercel/analytics`. Run: `npm run dev`.
 Page body renders client-side only (see `components/ClientPage.jsx` for why).

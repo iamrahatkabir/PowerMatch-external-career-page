@@ -2,6 +2,7 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-15
+- Pushed to GitHub (user) → Vercel production deploy verified working. Deploy info in `CLAUDE.md`.
 - Rebuilt front end in Next.js 16: `app/` (layout, page, globals.css), `components/`
   (LandingPage logic + 17 section files), `lib/site.js`, `lib/content.js`, assets → `public/`.
   Original moved to `legacy/site/`. Converter: `scripts/convert-template.mjs`.
