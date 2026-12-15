@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/*.mp4)",
+      "Read(**/*.mov)",
+      "Read(**/*.webm)",
+      "Read(**/*.min.js)",
+      "Read(**/node_modules/**)",
+      "Read(**/.vercel/**)",
+      "Read(**/mirror-raw/**)"
+    ]
+  }
+}
