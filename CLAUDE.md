@@ -19,16 +19,33 @@ Hosting: the team's Vercel Pro account, deployed from GitHub.
 2. New fact learned → `docs/CONTEXT.md`. New decision / answered question → `docs/DECISIONS.md`.
 3. Keep entries terse. No duplicated info across files.
 
+## Stack
+Next.js 16 (App Router, JavaScript, no TypeScript), React 19, `@vercel/analytics`. Run: `npm run dev`.
+Page body renders client-side only (see `components/ClientPage.jsx` for why).
+
 ## Project layout
-- `CLAUDE.md` — this file
-- `CHANGELOG.md` — work log
-- `docs/CONTEXT.md` — live-site facts
-- `docs/DECISIONS.md` — decisions, open questions
-- `site/` — cloned live site, served as-is (same paths as salg.powermatch.dk)
-  - `site/index.html` — ~188 KB single file (HTML + CSS + inline React component).
-    NEVER read it whole: grep for the part you need, then read that line range.
-  - `site/landing/shared-content.js` — shared data (video list + labels)
-  - `site/landing/assets/` — videos, images, svgs, fonts (never read)
+- `app/layout.js` — fonts (next/font: --font-inter, --font-onest), metadata/OG, Meta Pixel +
+  Clarity (production only), Vercel Analytics
+- `app/page.js` — server: resolves site (?site= / hostname) + A/B variant (?v= / cookie)
+- `app/globals.css` — all page CSS + generated hover/focus classes (`.scpN`)
+- `components/LandingPage.jsx` — ALL logic (class component, `renderVals()` builds `v`)
+- `components/Template.jsx` — composes the sections; `components/sections/*.jsx` — one file
+  per section (Nav, Hero, Stats, About, Product, Process, Salary, Videos, Team, Reviews,
+  Loenseddel, Benefits, Location, CtaBottom, Fab, Footer, RemoteIntro). Edit text/layout here.
+- `lib/site.js` — 3 site configs (salary numbers, copy) + site/variant resolvers
+- `lib/content.js` — team faces, video reels, reviews
+- `public/landing/assets/` — videos, images, svgs (never read)
+- `scripts/convert-template.mjs` — one-off converter; re-running OVERWRITES sections/,
+  Template.jsx, globals.css. Don't run after hand edits.
+- `legacy/site/` — original cloned site, reference only (not deployed). `index.html` is
+  ~188 KB: never read it whole.
+- `vercel.json` — security + cache headers. `.vercelignore` excludes legacy/docs/scripts.
+- Backend (todo): Next route handlers in `app/api/apply/route.js` (form posts to /api/apply).
+
+## Gotchas
+- CSS has ~50 `[style*="..."]` selectors matching browser-serialized inline styles. Changing
+  an inline style value in a section can silently break a mobile rule — grep globals.css first.
+- Text bindings are wrapped in `<span className="sc-interp">` on purpose (matches old DOM).
 
 ## Conventions
 - Site copy is Danish; keep Danish text unchanged unless asked.

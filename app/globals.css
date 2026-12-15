@@ -1,0 +1,155 @@
+/* Ported from the original page (<helmet> <style>). Fonts come from next/font (app/layout.js). */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-inter), -apple-system, sans-serif; color: #415762; background: #FFFFFF; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: #1F2223; text-decoration: none; }
+  a:hover { color: #415762; }
+  @media (max-width: 860px) {
+    nav ul { display: none !important; }
+    [style*="grid-template-columns: 1.05fr"],
+    [style*="grid-template-columns: 1.1fr"],
+    [style*="grid-template-columns: 1.3fr"],
+    [style*="grid-template-columns: 1fr 1fr"],
+    [style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns: repeat(4"] { grid-template-columns: 1fr 1fr !important; }
+    section { padding-top: 60px !important; padding-bottom: 60px !important; }
+    #hero { padding-top: 100px !important; }
+    [style*="clamp(120px, 18vw, 220px)"] { display: none !important; }
+    [style*="clamp(260px, 32vw, 340px)"] { width: min(340px, 82vw) !important; }
+    [style*="0 24px 60px rgba(16,24,40,0.10)"] { padding: 22px !important; }
+  }
+  .pm-fab { display: none; }
+  /* Team = avatar mosaic: a dense wall of faces; name + role reveal on hover / tap */
+  .pm-face-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px; max-width: 940px; margin: 0 auto; }
+  .pm-face { position: relative; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 1; -webkit-tap-highlight-color: transparent; }
+  .pm-face-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; background: #EAECF0; box-shadow: inset 0 0 0 1px rgba(16,24,40,0.06); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .pm-face:hover .pm-face-img, .pm-face:focus-visible .pm-face-img, .pm-face.pm-open .pm-face-img { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 26px rgba(16,24,40,0.20); }
+  .pm-face:focus-visible { outline: none; }
+  .pm-face-cap { position: absolute; left: 50%; bottom: calc(100% + 9px); transform: translate(-50%, 4px); background: #1F2223; color: #fff; padding: 8px 12px; border-radius: 10px; width: max-content; max-width: 150px; opacity: 0; pointer-events: none; z-index: 6; box-shadow: 0 12px 30px rgba(16,24,40,0.24); display: flex; flex-direction: column; gap: 1px; text-align: center; transition: opacity 0.16s ease, transform 0.16s ease; }
+  .pm-face-cap strong { font-family: var(--font-onest), sans-serif; font-weight: 600; font-size: 13px; letter-spacing: -0.01em; }
+  .pm-face-role { font-size: 12px; color: rgba(255,255,255,0.72); }
+  .pm-face-cap::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #1F2223; }
+  .pm-face:hover .pm-face-cap, .pm-face:focus-visible .pm-face-cap, .pm-face.pm-open .pm-face-cap { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 600px) {
+    .pm-fab { display: inline-flex !important; }
+    .pm-face-wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .pm-face { flex: 0 0 auto; width: 66px; }
+    .pm-face-cap { bottom: calc(100% + 7px); }
+    nav > div { padding-left: 16px !important; padding-right: 16px !important; }
+    section { padding-left: 16px !important; padding-right: 16px !important; }
+    [style*="padding: 40px"] { padding: 22px !important; }
+    [style*="padding: 32px"] { padding: 20px !important; }
+    [style*="padding: 28px"] { padding: 20px !important; }
+    [style*="padding: 48px"] { padding: 24px !important; }
+    [style*="font-size: 44px"] { font-size: 38px !important; }
+    #salary [style*="align-items: flex-end"] { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
+    #salary [style*="font-size: 38px"] { font-size: 30px !important; }
+    #salary [style*="padding-bottom: 6px"] { padding-bottom: 0 !important; }
+    [style*="clamp(260px, 32vw, 340px)"] { width: min(320px, 78vw) !important; }
+  }
+  @media (max-width: 600px) {
+    [style*="font-size: 40px"] { font-size: 30px !important; }
+    [style*="font-size: 44px"] { font-size: 34px !important; }
+    [style*="font-size: 30px"] { font-size: 24px !important; }
+    [style*="font-size: 26px"] { font-size: 22px !important; }
+    [style*="font-size: 24px"] { font-size: 20px !important; }
+    [style*="font-size: 22px"] { font-size: 19px !important; }
+    [style*="font-size: 20px"] { font-size: 17px !important; }
+    [style*="font-size: 19px"] { font-size: 17px !important; }
+    [style*="font-size: 18px"] { font-size: 16px !important; }
+    [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+    [style*="padding: 52px 44px"] { padding: 28px 20px !important; }
+    [style*="padding: 44px 40px"] { padding: 24px 20px !important; }
+    [style*="grid-template-columns: 1.3fr 1fr"] { grid-template-columns: 1fr !important; }
+    #product [style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
+    #product [style*="border-right: 1px solid #EAECF0"] { border-right: none !important; border-bottom: 1px solid #EAECF0 !important; }
+    #product [style*="padding: 36px"] { padding: 28px 20px !important; }
+    #product [style*="max-width: 58%"], #product [style*="max-width: 88%"] { max-width: 100% !important; }
+    #product [style*="position: absolute; right: -10px"] { position: static !important; width: 100% !important; margin-top: 20px !important; border-radius: 14px !important; }
+    #product [style*="min-height: 440px"] { min-height: auto !important; }
+    #product [style*="inset: 210px"] { position: static !important; inset: auto !important; width: 100% !important; margin-top: 20px !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px #EAECF0, 0 12px 30px rgba(16,24,40,0.10) !important; }
+    #salary [style*="padding: 44px 44px 0"] { padding: 24px 20px 0 !important; }
+    #salary [style*="margin: 32px"] { margin: 16px !important; padding: 22px !important; }
+    .pm-hide-mobile { display: none !important; }
+    /* A/B/C: shorten variants B & C on mobile — keep only the highest-leverage
+       blocks so visitors reach the form faster (research: mobile = short page). */
+    .pm-v-B #stats, .pm-v-B #about, .pm-v-B #benefits, .pm-v-B #loenseddel { display: none !important; }
+    .pm-v-C #process, .pm-v-C #videos, .pm-v-C #about, .pm-v-C #team, .pm-v-C #benefits, .pm-v-C #loenseddel { display: none !important; }
+    #about [style*="max-width: 60%"] { max-width: 100% !important; }
+    #about [style*="right: -20px; bottom: -20px"] { width: 210px !important; z-index: 0 !important; opacity: 0.5 !important; }
+    #about [style*="rgb(242, 244, 247)"] > *:not(svg) { position: relative !important; z-index: 1 !important; }
+    #about [style*="grid-template-columns: 1.3fr 1fr"] { grid-template-columns: 1fr !important; align-items: start !important; }
+    #about [style*="grid-template-rows: 1.15fr 1fr"] { grid-template-rows: auto auto !important; }
+    #process [style*="text-align: center"] { text-align: left !important; }
+    #process [style*="margin: 0 auto 56px"] { align-items: flex-start !important; }
+    #process [style*="max-width: 300px"] { max-width: none !important; margin: 0 !important; }
+    #process [style*="margin: 0 auto 18px"] { margin: 0 0 18px !important; }
+    #process [style*="margin: 24px auto 18px"] { margin: 24px 0 18px !important; }
+    #videos [style*="max-width: 380px"] { min-height: auto !important; max-width: none !important; flex-basis: 100% !important; }
+    .pm-hero-form { display: none !important; }
+    .pm-mobile-cta { display: flex !important; }
+    #cta-bottom { padding-left: 0 !important; padding-right: 0 !important; background: #FFFFFF !important; border-top: none !important; }
+    #cta-bottom [style*="border-radius: 20px"] { border-radius: 0 !important; box-shadow: none !important; }
+    .pm-hero-rating { align-self: center !important; }
+  }
+  ::placeholder { color: #667085; }
+  /* iOS Safari auto-zooms a focused field whose font is <16px. Force 16px on
+     text-entry fields (all viewports) so tapping never zooms the page in. */
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="file"], textarea, select { font-size: 16px !important; }
+  /* Keep form fields inside their column — inputs (esp. file) and grid items
+     default to min-width:auto, which can overflow past the right padding. */
+  form input, form select, form textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+  form input[type="checkbox"], form input[type="radio"] { width: auto; }
+  @media (max-width: 860px) {
+    .pm-payslips { flex-direction: column !important; align-items: center !important; gap: 24px !important; padding: 8px 0 !important; max-width: 100% !important; }
+    .pm-payslip { width: 100% !important; max-width: 440px !important; margin: 0 !important; transform: none !important; z-index: auto !important; }
+    .pm-payslip img { border-radius: 12px !important; box-shadow: 0 16px 34px rgba(16,24,40,0.14) !important; }
+  }
+  .pm-noscroll { scrollbar-width: none; -ms-overflow-style: none; }
+  .pm-noscroll::-webkit-scrollbar { display: none; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; outline: none; margin: 0; cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; background: #1F2223; border-radius: 50%; cursor: pointer; border: none; box-shadow: 0 2px 8px rgba(16,24,40,0.22); transition: transform 0.12s ease; }
+  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; background: #1F2223; border-radius: 50%; cursor: pointer; border: none; box-shadow: 0 2px 8px rgba(16,24,40,0.22); }
+  input[type="file"]::file-selector-button { font-family: var(--font-inter), sans-serif; font-size: 13px; font-weight: 600; background: #F2F4F7; color: #344054; border: 1px solid #D0D5DD; padding: 8px 16px; border-radius: 8px; margin-right: 12px; cursor: pointer; }
+  input[type="file"]::file-selector-button:hover { background: #E4E7EC; }
+  /* Live form validation. Each field's error is a real .pm-ferr <span> under the input,
+     linked via aria-describedby for screen readers; classes carry the invalid/valid state.
+     The span is created imperatively and only its text changes (never bound in the dc
+     template), so React leaves it and the added classes alone across re-renders. */
+  .pm-ferr { display: block; margin-top: 6px; font-family: var(--font-inter), sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: #B42318; }
+  .pm-ferr:empty { display: none; }
+  input.pm-invalid { border-color: #F04438 !important; box-shadow: 0 0 0 4px rgba(240,68,56,0.14) !important; }
+  /* CV drop zone: a compact dashed area (cloud icon + text). A full-cover transparent
+     file input gives native click + native file-drop; JS only updates the filename +
+     drag-hover styling. Same rendered size as the old input. */
+  .pm-drop { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 10px 14px; border: 1.5px dashed #D0D5DD; border-radius: 8px; background: #fff; cursor: pointer; text-align: center; transition: border-color .15s ease, background .15s ease; }
+  .pm-drop:hover { border-color: #98A2B3; background: #FCFCFD; }
+  .pm-drop:focus-within { border-color: #1F2223; box-shadow: 0 0 0 4px rgba(152,162,179,0.14); } /* visible keyboard focus (the file input is opacity:0) */
+  .pm-drop.pm-drag { border-color: #1F2223; background: #F7F8FA; }
+  .pm-drop-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .pm-drop-ic { width: 20px; height: 20px; color: #667085; flex: none; }
+  .pm-drop-txt { font-family: var(--font-inter), sans-serif; font-size: 13.5px; font-weight: 500; color: #415762; line-height: 1.3; word-break: break-word; }
+  .pm-drop-txt::before { content: 'Upload dit CV'; }
+  .pm-drop-txt[data-pm-file]:not([data-pm-file=""])::before { content: attr(data-pm-file); }
+  .pm-drop.pm-has-file { border-style: solid; border-color: #17B26A; background: #F6FEF9; }
+  .pm-drop.pm-has-file .pm-drop-ic { color: #17B26A; }
+  .pm-drop.pm-invalid { border-color: #F04438 !important; background: #FFFBFA; }
+  input.pm-valid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23087F5B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 16px !important; padding-right: 38px !important; }
+
+/* Hover/focus styles (were style-hover / style-focus attributes in the original template) */
+.scp0:hover { color: #1F2223; }
+.scp1:hover { opacity: 0.85; }
+.scp2:hover { background: #F9FAFB; }
+.scp3:hover { background: #E6D84E; }
+.scp4:focus { border-color: #1F2223; box-shadow: 0 0 0 4px rgba(152,162,179,0.14); }
+.scp5:hover { opacity: 0.96; }
+.scp6:hover { opacity: 0.7; }
+.scp7:hover { opacity: 0.97; }
+.scp8:hover { background: #fff; box-shadow: inset 0 0 0 1px #E5E6E6, 0 12px 32px rgba(16,24,40,0.06); color: #1F2223; }
+.scp9:hover { transform: rotate(-8deg) translateY(-8px); }
+.scpa:hover { transform: translateY(-10px); }
+.scpb:hover { transform: rotate(8deg) translateY(-8px); }
+.scpc:hover { background: #000; color: #fff; }
+.scpd:hover { border-color: #fff; }
+.scpe:hover { color: #fff; }

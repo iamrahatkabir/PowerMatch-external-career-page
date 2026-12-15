@@ -3,10 +3,15 @@
 ## Decided
 - 2026-12-15 — New domain: `external.powermatch.dk`.
 - 2026-12-15 — Host on the team's existing Vercel Pro account, deployed from a GitHub repo.
-- 2026-12-15 — Applications → Google Sheet; CVs → Google Drive folder (link in sheet row).
-
+- 2026-12-15 — Applications → Google Sheet (CV storage still open, see Proposed).
 - 2026-12-15 — Original source code not found → clone the live site (HTML, scripts, assets),
   then write our own `/api/apply` and `/api/cv`.
+- 2026-12-15 — Rebuilt the front end in Next.js 16 (App Router, JavaScript). Faithful port:
+  logic kept as a class component, template auto-converted to one JSX file per section.
+- 2026-12-15 — Page body renders client-side only (like the original) because ~50 CSS rules
+  match browser-serialized inline styles. Server still resolves site + A/B variant (cookie).
+- 2026-12-15 — Fonts self-hosted via next/font (no Google Fonts request from visitors: GDPR).
+- 2026-12-15 — Meta Pixel + Clarity only in production (not localhost / preview URLs).
 - 2026-12-15 — Google Sheet is the definite destination for applications, with a CV link per row.
 
 ## Proposed (not yet confirmed)
@@ -14,6 +19,10 @@
 - Keep `/api/apply` as a thin Vercel function that forwards to a Google Apps Script
   web app (keeps the script URL secret, page code unchanged, room for spam check).
 - Lower CV limit to ~3 MB (or upload directly) to stay under Vercel's body limit.
+
+## Possible later cleanups
+- Replace `[style*=...]` CSS selectors with classes → then enable server rendering (faster first paint, SEO).
+- Port the Swedish version (`index-se.html`) if needed.
 
 ## Open questions
 - ~~Where do current CVs live?~~ Answered: Supabase Storage (see CONTEXT.md).

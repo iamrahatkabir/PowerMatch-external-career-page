@@ -8,12 +8,12 @@
 <!-- Open Graph / social preview. MUST live in the raw <head> (not <helmet>): Meta's
      crawler doesn't run JS, so a JS-injected tag would be invisible to it. -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://salg.powermatch.dk/">
+<meta property="og:url" content="https://external.powermatch.dk/">
 <meta property="og:site_name" content="PowerMatch">
 <meta property="og:title" content="Bliv sælger hos PowerMatch">
 <meta property="og:description" content="Sælg et produkt folk faktisk vil have. Bliv en del af PowerMatchs salgsteam i København — solid grundløn og provision uden loft.">
-<meta property="og:image" content="https://salg.powermatch.dk/og-image.png">
-<meta property="og:image:secure_url" content="https://salg.powermatch.dk/og-image.png">
+<meta property="og:image" content="https://external.powermatch.dk/og-image.png">
+<meta property="og:image:secure_url" content="https://external.powermatch.dk/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bliv sælger hos PowerMatch">
 <meta name="twitter:description" content="Sælg et produkt folk faktisk vil have — provision uden loft, København.">
-<meta name="twitter:image" content="https://salg.powermatch.dk/og-image.png">
+<meta name="twitter:image" content="https://external.powermatch.dk/og-image.png">
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -64,10 +64,6 @@ src="https://www.facebook.com/tr?id=914543653654909&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400; font-display: swap; src: url("landing/assets/6820fab1.woff2") format('woff2'); }
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 500; font-display: swap; src: url("landing/assets/6820fab1.woff2") format('woff2'); }
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 600; font-display: swap; src: url("landing/assets/6820fab1.woff2") format('woff2'); }
-@font-face { font-family: 'Onest'; font-style: normal; font-weight: 700; font-display: swap; src: url("landing/assets/6820fab1.woff2") format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url("landing/assets/7a775689.woff2") format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url("landing/assets/7a775689.woff2") format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url("landing/assets/7a775689.woff2") format('woff2'); }
@@ -885,7 +881,7 @@ class Component extends DCLogic {
   }
 
   // ---- Multi-site: which of the 3 landing pages is this? Resolved once. ----
-  // salg.powermatch.dk = 'sales' (main), remotejob. = 'remote-sales',
+  // external.powermatch.dk (and salg.) = 'sales' (main), remotejob. = 'remote-sales',
   // remotehr. = 'remote-screening'. ?site=<key> overrides (preview / QA).
   siteId() {
     if (this._siteId) return this._siteId;

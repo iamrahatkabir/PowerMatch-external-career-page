@@ -1,4 +1,5 @@
 # Live site facts — salg.powermatch.dk
+(Original site. The Next.js port reproduces it; see CLAUDE.md for the new layout.)
 Inspected 2026-12-15. Update this file instead of re-inspecting.
 
 ## Stack & hosting
@@ -27,12 +28,18 @@ loenseddel, benefits, location, cta-bottom
 - Fonts: 6820fab1.woff2, 7a775689.woff2. Scripts: `/landing/shared-content.js`,
   `/landing/image-slot.js`, `/support.js`.
 - Downloaded 2026-12-15 into `site/` (50 files, 28 MB). Also `/og-image.png` (share image).
-- `6820fab1.woff2` (Onest font) is 404 on the live site too: already broken there. Text still
-  renders via Google Fonts Onest. Fix in clone: drop those @font-face rules or self-host Onest.
-- Hard-coded old domain in `site/index.html`: og:url, og:image, og:image:secure_url,
-  twitter:image (+1 more). Change to external.powermatch.dk before launch.
-- The 5 load-time 404s are template placeholders (`{{ reel.src }}`, `{{ carouselActive.src }}` …)
-  requested before React renders. Harmless; fix in clone.
+- FIXED: 4 Onest @font-face rules pointed to missing `6820fab1.woff2` (broken on live too);
+  removed. Onest now comes only from Google Fonts. Inter still self-hosted (7a775689.woff2).
+- FIXED: og:url / og:image / twitter:image now point to external.powermatch.dk.
+- KNOWN, left as is: template placeholders (`{{ reel.src }}` …) inside `<x-dc>` can trigger
+  404 requests before render. The runtime (`support.js` `parseDcDocument`) reads
+  `x-dc.innerHTML`, so changing the template wrapper is risky. Harmless.
+
+## How the page renders
+- `site/index.html` = a "Design Component": template in `<x-dc>…</x-dc>` (lines ~56–780),
+  logic in `<script type="text/x-dc" data-dc-script>` (`class Component extends DCLogic`).
+- `site/support.js` is the runtime: hides `<x-dc>`, loads React 18 UMD from unpkg (with SRI),
+  renders template with `{{ }}` bindings, `<sc-if>` etc.
 
 ## Variants (one codebase, 3 sites)
 - `siteId()`: `?site=` query param wins; else first hostname label:
@@ -43,10 +50,13 @@ loenseddel, benefits, location, cta-bottom
   faktisk vil have"; B: "Bliv en del af et salgshold, der vinder").
 
 ## Local preview
-- `.claude/launch.json` config `site`: `python3 -m http.server 4321 --directory site`.
-- Verified 2026-12-15: page renders, all 7 videos load. Expected local 404s:
-  `/_vercel/insights/script.js` (exists only on Vercel), the broken font, template placeholders.
-  Form submit fails locally (no `/api/apply` yet).
+- `.claude/launch.json`: `next` (`npm run dev`, port 3000) and `legacy` (original clone on 4321,
+  `legacy/site`) for side-by-side comparison.
+- Verified 2026-12-15: Next.js port matches original element-for-element (position, size,
+  colour, font) at 588px (variant A) and 1280px (variant B); only diff 1px text width from
+  self-hosted font. Form validation, LinkedIn toggle, salary slider, payload, remote variants OK.
+- Known quirk (also on live site): highlight under hero B "der vinder" is offset on mobile.
+- Swedish version exists on the old site (`index-se.html`, `*Sv` fields in content) — not ported.
 
 ## Application form
 - Fields: fullName, email, phone, age (16–99), salesExperience (0–50 years),
@@ -71,4 +81,7 @@ loenseddel, benefits, location, cta-bottom
 
 ## Tracking
 - Meta Pixel 914543653654909, Microsoft Clarity `yekx9uzkm8`, Vercel Analytics.
+- Next.js port: Pixel + Clarity load only when `VERCEL_ENV === "production"`.
+- Vercel custom events (via `track()`): variant_assigned, form_start, form_view,
+  application_submit, application_error, exit_intent_shown — all tagged variant + site.
 - On submit fires `fbq` events with site as content_category.

@@ -1,0 +1,8 @@
+.DS_Store
+.vercel/
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+next-env.d.ts
