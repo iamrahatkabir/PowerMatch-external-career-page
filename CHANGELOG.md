@@ -2,6 +2,12 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-16
+- Send buttons show a spinning loader while sending (was "Sender..."); "Sender din ansøgning..." line removed. `Hero.jsx`, `CtaBottom.jsx`,
+  `LandingPage.jsx`, `app/globals.css` (.pm-btn-spinner).
+- Form fully clears after a successful send: CV file name, ✓/error marks, and the "no CV" mode
+  (old site left these). `components/LandingPage.jsx` (pmClearForm).
+- Success pop-up with animated check mark after a sent application (mentions CV if one was attached).
+  `components/sections/SuccessModal.jsx` (new), `Template.jsx`, `LandingPage.jsx`, `app/globals.css` (.pm-success*).
 - CV links open in the browser: PDF forced inline; .docx rendered to HTML on our server (mammoth) with
   "Download original"; .doc → download page; `&download=1` forces download. `app/api/cv/route.js`, `lib/server/r2.js`, dep `mammoth`.
 - Live test on Vercel OK (user): row in sheet + CV link opens. Backend DONE.

@@ -203,8 +203,10 @@ export default function Hero({ v }) {
             </div>
             {" "}
             <div style={{ marginTop: "18px" }}>
-              <button className="scp3" type="submit" disabled={v.submitting} style={{ width: "100%", fontFamily: "var(--font-onest), sans-serif", fontSize: "15px", fontWeight: "600", background: "#F8E965", color: "#1F2223", border: "none", padding: "13px 40px", borderRadius: "8px", cursor: "pointer" }}>
-                <span className="sc-interp">{v.submitLabel}</span>
+              <button className="scp3" type="submit" disabled={v.submitting} aria-busy={v.submitting} style={{ width: "100%", fontFamily: "var(--font-onest), sans-serif", fontSize: "15px", fontWeight: "600", background: "#F8E965", color: "#1F2223", border: "none", padding: "13px 40px", borderRadius: "8px", cursor: "pointer" }}>
+                {v.submitting
+                  ? <span className="pm-btn-spinner" role="status" aria-label="Sender din ansøgning" />
+                  : <span className="sc-interp">{v.submitLabel}</span>}
               </button>
             </div>
             {" "}

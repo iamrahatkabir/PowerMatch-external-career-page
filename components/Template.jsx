@@ -13,6 +13,7 @@ import Location from './sections/Location';
 import CtaBottom from './sections/CtaBottom';
 import Fab from './sections/Fab';
 import Footer from './sections/Footer';
+import SuccessModal from './sections/SuccessModal';
 
 // Page markup in original order. Sections inside the pm-flow wrapper reorder/hide
 // themselves per site + A/B variant via v.ord (CSS order) and v.disp (display).
@@ -36,6 +37,7 @@ export default function Template({ v }) {
       </div>
       <Fab v={v} />
       <Footer v={v} />
+      <SuccessModal v={v} />
     </>
   );
 }

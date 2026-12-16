@@ -10,7 +10,7 @@ import { PM_SHARED } from '@/lib/content';
 import { SITE_CONFIGS, VARIANT_COOKIE } from '@/lib/site';
 
 export default class LandingPage extends Component {
-  state = { sales: 15, submitting: false, formStatus: '', statusKind: '', noCV: false, carouselIndex: 0, fab: false, openFace: -1, cx: '0px', co: 1, tr: 'transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease' };
+  state = { successOpen: false, successCv: false, sales: 15, submitting: false, formStatus: '', statusKind: '', noCV: false, carouselIndex: 0, fab: false, openFace: -1, cx: '0px', co: 1, tr: 'transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease' };
 
   reelData() {
     // Shared source (lib/content.js). Danish captions.
@@ -75,6 +75,20 @@ export default class LandingPage extends Component {
       wrap.appendChild(span);
     }
     span.textContent = err || '';
+  }
+
+  // After a successful send: form.reset() clears the values, but not what we painted on the DOM
+  // ourselves (✓/error marks, the CV file name in the drop zone). Clear those too.
+  pmClearForm(form) {
+    if (!form) return;
+    form.querySelectorAll('.pm-valid, .pm-invalid').forEach((el) => el.classList.remove('pm-valid', 'pm-invalid'));
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.setAttribute('aria-invalid', 'false'));
+    form.querySelectorAll('.pm-ferr').forEach((s) => { s.textContent = ''; });
+    form.querySelectorAll('.pm-drop').forEach((zone) => {
+      zone.classList.remove('pm-has-file');
+      const txt = zone.querySelector('.pm-drop-txt');
+      if (txt) txt.removeAttribute('data-pm-file');
+    });
   }
 
   // Validate one field element by its name. Returns true when valid.
@@ -415,7 +429,7 @@ export default class LandingPage extends Component {
     // Write back the normalised https LinkedIn URL so it's stored/sent correctly
     // (input is accepted without a scheme / www, e.g. "linkedin.com/in/x").
     if (liInput) { const li = this.normalizeLinkedIn(liInput.value); if (li.ok) liInput.value = li.url; }
-    this.setState({ submitting: true, formStatus: 'Sender din ansøgning...', statusKind: 'loading' });
+    this.setState({ submitting: true, formStatus: '', statusKind: 'loading' }); // the button's spinner shows progress
     try {
       const fd = new FormData(form);
       const payload = {
@@ -455,7 +469,8 @@ export default class LandingPage extends Component {
       }
       this.track('application_submit', { cv: !!f0 });
       form.reset();
-      this.setState({ submitting: false, formStatus: 'Tak for din ansøgning! Vi vender tilbage hurtigst muligt.', statusKind: 'success' });
+      this.pmClearForm(form);
+      this.setState({ submitting: false, formStatus: 'Tak for din ansøgning! Vi vender tilbage hurtigst muligt.', statusKind: 'success', successOpen: true, successCv: !!f0, noCV: false });
     } catch (err) {
       this.track('application_error', { reason: 'server' });
       this.setState({ submitting: false, formStatus: 'Noget gik galt. Prøv igen, eller skriv til kontakt@powermatch.dk.', statusKind: 'error' });
@@ -563,7 +578,10 @@ export default class LandingPage extends Component {
       setTop: () => this.setState({ sales: tTop }),
       onSlider: (e) => this.setState({ sales: parseInt(e.target.value, 10) }),
       submitting: this.state.submitting,
-      submitLabel: this.state.submitting ? 'Sender...' : cfg.submitBtn,
+      successOpen: this.state.successOpen,
+      successCv: this.state.successCv,
+      closeSuccess: () => this.setState({ successOpen: false }),
+      submitLabel: cfg.submitBtn, // while sending, the buttons show a spinner instead (.pm-btn-spinner)
       formStatus: this.state.formStatus,
       statusColor,
       onSubmit: (e) => this.onSubmit(e),
