@@ -21,7 +21,9 @@ Hosting: the team's Vercel Pro account, deployed from GitHub.
 
 ## Deploy
 - GitHub: `iamrahatkabir/PowerMatch-external-career-page` (HTTPS, creds in macOS keychain; no `gh` CLI).
-- Vercel: moved 2026-12-16 to the team's Vercel Pro account (team/project name: TODO ask user).
+- **Do NOT commit or push.** The user manages git/GitHub themselves (since 2026-12-16).
+  Leave changes uncommitted unless the user explicitly asks.
+- Vercel: team Vercel Pro account. URL: https://external-career-page-power-match.vercel.app
   Production branch `main` → every push to main deploys.
 - Old personal project `power-match-external-career-page` (scope `ifty17s-projects`) still exists
   and is still linked to the repo → pushes deploy there too until it's deleted/disconnected.
