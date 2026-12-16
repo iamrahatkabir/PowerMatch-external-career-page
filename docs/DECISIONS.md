@@ -50,4 +50,7 @@
   Email | Telefon | Alder | Erfaring salg (år) | CV (Supabase path) [plain URL] | LinkedIn | Erfaring
   byggeri (år) [unused] | Kilde [page path]. Script maps by header NAME → HR may reorder/add columns;
   Status + extra columns are HR-only. Renaming a mapped header breaks writes ("missing columns").
-- Setup steps for accounts/env vars: `docs/BACKEND-SETUP.md`. Open: GDPR retention period for CVs.
+- Setup steps for accounts/env vars: `docs/BACKEND-SETUP.md`. Live + verified 2026-12-16. Open: GDPR retention period for CVs; set `SITE_URL` once external.powermatch.dk is live.
+- 2026-12-16 — CV links must OPEN in the browser, not download (user). PDF: R2 URL with
+  response-content-disposition=inline. DOCX: converted to HTML in `/api/cv` (mammoth, no third-party
+  viewer → CV never leaves our server). Old .doc can't be shown → page with download button.

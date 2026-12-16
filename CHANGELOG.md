@@ -2,6 +2,10 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-16
+- CV links open in the browser: PDF forced inline; .docx rendered to HTML on our server (mammoth) with
+  "Download original"; .doc → download page; `&download=1` forces download. `app/api/cv/route.js`, `lib/server/r2.js`, dep `mammoth`.
+- Live test on Vercel OK (user): row in sheet + CV link opens. Backend DONE.
+- Backend deployed on Vercel (team project, env vars set by user). Live checks OK: /api/apply validates, /api/cv rejects fake links.
 - Fix R2 upload "411 Length Required": sign with aws4fetch, send raw bytes + Content-Length. `lib/server/r2.js`.
   New 7-tab sheet + Apps Script live; test application OK.
 - Sheet template = old salg workbook (7 tabs, cyan headers, dropdowns), no data:
