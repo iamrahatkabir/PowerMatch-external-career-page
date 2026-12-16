@@ -37,12 +37,12 @@ Page body renders client-side only (see `components/ClientPage.jsx` for why).
 ## Project layout
 - `app/layout.js` — fonts (next/font: --font-inter, --font-onest), metadata/OG, Meta Pixel +
   Clarity (production only), Vercel Analytics
-- `app/page.js` — server: resolves site (?site= / hostname) + A/B variant (A/B test currently OFF → always A)
+- `app/page.js` — server: resolves site (?site= / hostname) + variant (A/B test OFF → always B)
 - `app/globals.css` — all page CSS + generated hover/focus classes (`.scpN`)
 - `components/LandingPage.jsx` — ALL logic (class component, `renderVals()` builds `v`)
 - `components/Template.jsx` — composes the sections; `components/sections/*.jsx` — one file
-  per section (Nav, Hero, Stats, About, Product, Process, Salary, Videos, Team, Reviews,
-  Loenseddel, Benefits, Location, CtaBottom, Fab, Footer, RemoteIntro). Edit text/layout here.
+  per section (Nav, Hero, Stats, About, Salary, Videos, Team, Reviews, Loenseddel, Benefits,
+  Location, CtaBottom, Fab, Footer, RemoteIntro). Product/Process were deleted (version B only). Edit text/layout here.
 - `lib/site.js` — 3 site configs (salary numbers, copy) + site/variant resolvers
 - `lib/content.js` — team faces, video reels, reviews
 - `public/landing/assets/` — videos, images, svgs (never read)

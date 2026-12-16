@@ -3,8 +3,6 @@ import Hero from './sections/Hero';
 import RemoteIntro from './sections/RemoteIntro';
 import Stats from './sections/Stats';
 import About from './sections/About';
-import Product from './sections/Product';
-import Process from './sections/Process';
 import Salary from './sections/Salary';
 import Videos from './sections/Videos';
 import Team from './sections/Team';
@@ -27,8 +25,6 @@ export default function Template({ v }) {
         <RemoteIntro v={v} />
         <Stats v={v} />
         <About v={v} />
-        <Product v={v} />
-        <Process v={v} />
         <Salary v={v} />
         <Videos v={v} />
         <Team v={v} />

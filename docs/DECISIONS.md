@@ -12,9 +12,11 @@
   match browser-serialized inline styles. Server still resolves site + A/B variant (cookie).
 - 2026-12-15 — Fonts self-hosted via next/font (no Google Fonts request from visitors: GDPR).
 - 2026-12-15 — Meta Pixel + Clarity only in production (not localhost / preview URLs).
-- 2026-12-16 — A/B test turned OFF: everyone sees version A ("Sælg et produkt folk faktisk vil have").
-  User saw "different designs" on localhost vs Vercel = random A/B per domain. Re-enable: `ab: true`
-  for `sales` in `lib/site.js` (`app/page.js` then resolves ?v= / cookie / random again).
+- 2026-12-16 — A/B test OFF; everyone sees **version B** (what the user sees on salg.powermatch.dk):
+  `sales` has `ab: false, variant: 'B'` in `lib/site.js`. Product + Process sections DELETED
+  (B hid them): `components/sections/Product.jsx`, `Process.jsx` + their nav links removed.
+  Verified identical to salg.powermatch.dk/?v=B at 1024px and 390px. (Briefly set to A earlier same day.)
+  Re-enabling the A/B test would need Product/Process restored from git history (commit fac869c).
 - 2026-12-15 — Google Sheet is the definite destination for applications, with a CV link per row.
 
 ## Proposed (not yet confirmed)

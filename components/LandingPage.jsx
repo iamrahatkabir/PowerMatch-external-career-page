@@ -510,7 +510,7 @@ export default class LandingPage extends Component {
     });
     // ---- A/B/C test: hero copy + section order/visibility per variant ----
     // A = current page (control). B = culture-led. C = credibility/proof-led.
-    const V = cfg.ab ? this.variantId() : 'A';
+    const V = this.variantId(); // app/page.js already applies the site's ab / fixed variant setting
     const HERO = {
       A: { a: 'Sælg et produkt folk ', b: 'faktisk vil have', c: '', sub: 'Bliv en del af PowerMatchs salgsteam i København og hjælp virksomheder i byggebranchen med at finde de rigtige folk — mens du tjener provision uden loft.' },
       B: { a: 'Bliv en del af et salgshold, ', b: 'der vinder', c: '', sub: 'Udgående B2B-telefonsalg fra vores kontor midt i København — du får leads, oplæring, tryg grundløn og provision uden loft.' },

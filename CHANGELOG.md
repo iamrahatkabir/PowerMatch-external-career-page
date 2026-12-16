@@ -2,6 +2,8 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-16
+- Always version B (as on salg); deleted Product + Process sections and nav links. `lib/site.js`,
+  `app/page.js`, `components/LandingPage.jsx`, `Template.jsx`, `sections/Nav.jsx`. Verified = salg (?v=B).
 - New Vercel URL (team): external-career-page-power-match.vercel.app; rule: no commits/pushes by Claude. `CLAUDE.md`.
 - A/B test off → always version A (`lib/site.js` ab:false, `app/page.js`). Fixes "different design" on Vercel vs localhost.
 - Project moved to the team Vercel Pro account (by user); old personal project still linked. `CLAUDE.md`.

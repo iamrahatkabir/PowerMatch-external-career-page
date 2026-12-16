@@ -18,18 +18,6 @@ export default function Nav({ v }) {
             </a>
           </li>
           {" "}
-          <li style={{ display: v.navProduct, whiteSpace: "nowrap" }}>
-            <a className="scp0" href="#product" style={{ color: "#415762", fontFamily: "var(--font-onest), sans-serif", fontSize: "clamp(12px, 1.2vw, 14px)", fontWeight: "500" }}>
-              Produkt
-            </a>
-          </li>
-          {" "}
-          <li style={{ display: v.navProcess, whiteSpace: "nowrap" }}>
-            <a className="scp0" href="#process" style={{ color: "#415762", fontFamily: "var(--font-onest), sans-serif", fontSize: "clamp(12px, 1.2vw, 14px)", fontWeight: "500" }}>
-              Proces
-            </a>
-          </li>
-          {" "}
           <li style={{ whiteSpace: "nowrap" }}>
             <a className="scp0" href="#salary" style={{ color: "#415762", fontFamily: "var(--font-onest), sans-serif", fontSize: "clamp(12px, 1.2vw, 14px)", fontWeight: "500" }}>
               Løn

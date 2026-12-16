@@ -8,8 +8,9 @@ export default async function Page({ searchParams }) {
   const sp = await searchParams;
   const [h, c] = await Promise.all([headers(), cookies()]);
   const siteId = resolveSiteId(sp?.site, h.get('x-forwarded-host') || h.get('host'));
-  // When the site's A/B test is off (ab: false in lib/site.js) everyone gets 'A', so the
-  // page, analytics events and form submissions all report the same version.
-  const variant = SITE_CONFIGS[siteId].ab ? resolveVariant(sp?.v, c.get(VARIANT_COOKIE)?.value) : 'A';
+  // When the site's A/B test is off (ab: false in lib/site.js) everyone gets the site's fixed
+  // `variant` (sales: 'B'), so the page, analytics events and form submissions all agree.
+  const cfg = SITE_CONFIGS[siteId];
+  const variant = cfg.ab ? resolveVariant(sp?.v, c.get(VARIANT_COOKIE)?.value) : (cfg.variant || 'A');
   return <ClientPage siteId={siteId} variant={variant} />;
 }
