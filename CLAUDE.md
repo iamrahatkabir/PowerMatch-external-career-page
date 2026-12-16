@@ -35,7 +35,7 @@ Page body renders client-side only (see `components/ClientPage.jsx` for why).
 ## Project layout
 - `app/layout.js` — fonts (next/font: --font-inter, --font-onest), metadata/OG, Meta Pixel +
   Clarity (production only), Vercel Analytics
-- `app/page.js` — server: resolves site (?site= / hostname) + A/B variant (?v= / cookie)
+- `app/page.js` — server: resolves site (?site= / hostname) + A/B variant (A/B test currently OFF → always A)
 - `app/globals.css` — all page CSS + generated hover/focus classes (`.scpN`)
 - `components/LandingPage.jsx` — ALL logic (class component, `renderVals()` builds `v`)
 - `components/Template.jsx` — composes the sections; `components/sections/*.jsx` — one file

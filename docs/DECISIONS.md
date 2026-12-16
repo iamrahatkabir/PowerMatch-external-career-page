@@ -12,6 +12,9 @@
   match browser-serialized inline styles. Server still resolves site + A/B variant (cookie).
 - 2026-12-15 — Fonts self-hosted via next/font (no Google Fonts request from visitors: GDPR).
 - 2026-12-15 — Meta Pixel + Clarity only in production (not localhost / preview URLs).
+- 2026-12-16 — A/B test turned OFF: everyone sees version A ("Sælg et produkt folk faktisk vil have").
+  User saw "different designs" on localhost vs Vercel = random A/B per domain. Re-enable: `ab: true`
+  for `sales` in `lib/site.js` (`app/page.js` then resolves ?v= / cookie / random again).
 - 2026-12-15 — Google Sheet is the definite destination for applications, with a CV link per row.
 
 ## Proposed (not yet confirmed)

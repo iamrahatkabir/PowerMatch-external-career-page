@@ -2,6 +2,7 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-16
+- A/B test off → always version A (`lib/site.js` ab:false, `app/page.js`). Fixes "different design" on Vercel vs localhost.
 - Project moved to the team Vercel Pro account (by user); old personal project still linked. `CLAUDE.md`.
 
 ## 2026-12-15
