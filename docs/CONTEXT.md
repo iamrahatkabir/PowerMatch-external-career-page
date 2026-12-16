@@ -85,3 +85,13 @@ loenseddel, benefits, location, cta-bottom
 - Vercel custom events (via `track()`): variant_assigned, form_start, form_view,
   application_submit, application_error, exit_intent_shown — all tagged variant + site.
 - On submit fires `fbq` events with site as content_category.
+
+## Old applications workbook (salg-powermatch-dk, Google Sheets) — analysed 2026-12-16
+Every tab: cyan #00FFFF header, bold Arial, row 1 frozen, CV column = `=HYPERLINK("…/api/cv?id=…")`.
+- Auto inboxes (written by the sites): `Ansøgninger` (salg.powermatch.dk, sales), `Remote Salg`
+  (remotejob…, remote-sales), `Remote Screening` (remotehr…, remote-screening), `Sverige`
+  (sales.powermatch.se, sales-se; + 1–10 interview scores Communication/Experience/Relevant/Personality).
+- HR shortlists (manual copy): `KBH Salg`, `Remote Salg(2)`, `Remote Screening(2)` — Status dropdown
+  Samtale 1 / Sendt til KC Platform / Afvist + note columns.
+- Status dropdowns: Ansøgninger = Samtale 1/AFVIST/Duplikat/Remote kandidat; remote inboxes = Samtale 1/Afvis;
+  Sverige = Afventer/Samtale/Afvist/Save. ~620 rows in Ansøgninger; older rows have shifted columns.

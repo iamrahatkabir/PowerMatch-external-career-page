@@ -2,6 +2,12 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-16
+- Fix R2 upload "411 Length Required": sign with aws4fetch, send raw bytes + Content-Length. `lib/server/r2.js`.
+  New 7-tab sheet + Apps Script live; test application OK.
+- Sheet template = old salg workbook (7 tabs, cyan headers, dropdowns), no data:
+  `backend/sheet-template/` (build_template.py + .xlsx). Apps Script routes by site → tab, CV as HYPERLINK.
+- Sheet layout = old salg sheet (tab `Ansøgninger`, 11 headers); Apps Script writes by header name,
+  leaves HR columns alone. `backend/apps-script/Code.gs`, `docs/BACKEND-SETUP.md`. R2 + Apps Script verified live.
 - Backend: `/api/apply` (CV → Cloudflare R2, row → Google Sheet via Apps Script) + `/api/cv` (signed
   CV link → 5-min R2 URL). Form now posts multipart. `app/api/*`, `lib/server/*`, `backend/apps-script/Code.gs`,
   `components/LandingPage.jsx`, `.env.example`, `docs/BACKEND-SETUP.md`, dep `aws4fetch`. Tested locally with stand-ins.

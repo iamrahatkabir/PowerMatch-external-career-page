@@ -46,4 +46,8 @@
 - Form posts **multipart** (raw file) so 4 MB CVs fit Vercel's 4.5 MB body limit. CV: pdf/doc/docx, max 4 MB.
 - R2 bucket `career-page-external-powermatch-cvs`, **EU jurisdiction** → `R2_ENDPOINT` must be the
   `.eu.r2.cloudflarestorage.com` address (default address gives 403). Keys verified 2026-12-16.
+- Sheet layout copies the old salg sheet: tab `Ansøgninger`, headers Status | Tidspunkt (ISO) | Navn |
+  Email | Telefon | Alder | Erfaring salg (år) | CV (Supabase path) [plain URL] | LinkedIn | Erfaring
+  byggeri (år) [unused] | Kilde [page path]. Script maps by header NAME → HR may reorder/add columns;
+  Status + extra columns are HR-only. Renaming a mapped header breaks writes ("missing columns").
 - Setup steps for accounts/env vars: `docs/BACKEND-SETUP.md`. Open: GDPR retention period for CVs.

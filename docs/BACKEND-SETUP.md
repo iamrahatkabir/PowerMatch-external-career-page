@@ -13,8 +13,10 @@ row added to the **Google Sheet** via Apps Script, with an **"Åbn CV"** link �
    apply to **this bucket only** → copy **Access Key ID** and **Secret Access Key** (shown once).
 
 ## 2. Google Sheet + Apps Script
-1. In the Google account that should own the data (company account preferred), create a new
-   Google Sheet, e.g. "PowerMatch – Ansøgninger".
+1. In the Google account that should own the data (company account preferred): upload
+   `backend/sheet-template/PowerMatch-Ansoegninger-template.xlsx` to Google Drive → right-click →
+   **Open with → Google Sheets** → **File → Save as Google Sheets**. (Same 7 tabs/colours as the old
+   workbook. Any blank sheet also works: the script creates missing inbox tabs itself.)
 2. **Extensions → Apps Script**. Delete the sample code, paste all of `backend/apps-script/Code.gs`, save.
 3. **Project Settings** (gear) → **Script properties** → **Add** → property `SECRET`, value = a long
    random string (`openssl rand -base64 32`). Keep it: it's also `APPS_SCRIPT_SECRET`.
@@ -23,7 +25,11 @@ row added to the **Google Sheet** via Apps Script, with an **"Åbn CV"** link �
    → this is `APPS_SCRIPT_URL`. ("Anyone" is required for the server to call it; the SECRET blocks others.)
 5. Open the URL in a browser: it should show `{"ok":true,"service":"powermatch-applications"}`.
 6. Share the sheet with the HR people who should see applications.
-   The "Ansøgninger" tab and header row are created automatically on the first application.
+   Routing: site `sales` → tab "Ansøgninger", `remote-sales` → "Remote Salg", `remote-screening` →
+   "Remote Screening" (created with the old styling if missing).
+   Rows are written by header name: HR may reorder columns or add their own (Status, notes), but
+   must not rename these headers: Tidspunkt, Navn, Email, Telefon, Alder, Erfaring salg (år),
+   CV (Supabase path), LinkedIn, Kilde.
    If you later change the script: **Deploy → Manage deployments → edit → New version** (URL stays the same).
 
 ## 3. Vercel environment variables
