@@ -51,7 +51,8 @@ Page body renders client-side only (see `components/ClientPage.jsx` for why).
 - `legacy/site/` — original cloned site, reference only (not deployed). `index.html` is
   ~188 KB: never read it whole.
 - `vercel.json` — security + cache headers. `.vercelignore` excludes legacy/docs/scripts.
-- Backend (todo): Next route handlers in `app/api/apply/route.js` (form posts to /api/apply).
+- Backend: `app/api/apply` (CV → R2, row → Sheet), `app/api/cv` (signed CV link); helpers in
+  `lib/server/`; Apps Script in `backend/apps-script/Code.gs`. Setup: `docs/BACKEND-SETUP.md`.
 
 ## Gotchas
 - CSS has ~50 `[style*="..."]` selectors matching browser-serialized inline styles. Changing

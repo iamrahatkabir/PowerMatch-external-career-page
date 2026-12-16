@@ -437,20 +437,13 @@ export default class LandingPage extends Component {
           this.setState({ submitting: false, formStatus: 'Din CV-fil er for stor (maks 4 MB).', statusKind: 'error' });
           return;
         }
-        payload.resumeName = f0.name;
-        payload.resumeType = f0.type || 'application/octet-stream';
-        payload.resumeBase64 = await new Promise((resolve, reject) => {
-          const r = new FileReader();
-          r.onload = () => resolve(String(r.result).split(',')[1] || '');
-          r.onerror = reject;
-          r.readAsDataURL(f0);
-        });
       }
-      const resp = await fetch('/api/apply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      // Sent as multipart (raw file bytes, not base64) so a 4 MB CV stays under Vercel's
+      // 4.5 MB request-body limit. Handled by app/api/apply/route.js.
+      const body = new FormData();
+      Object.keys(payload).forEach((k) => body.append(k, String(payload[k])));
+      if (f0) body.append('resume', f0, f0.name);
+      const resp = await fetch('/api/apply', { method: 'POST', body });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       if (typeof window !== 'undefined' && window.fbq) {
         var sk = this.siteId();

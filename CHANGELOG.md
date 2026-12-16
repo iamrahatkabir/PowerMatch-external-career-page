@@ -2,6 +2,9 @@
 Newest first. One line per change: what + files.
 
 ## 2026-12-16
+- Backend: `/api/apply` (CV → Cloudflare R2, row → Google Sheet via Apps Script) + `/api/cv` (signed
+  CV link → 5-min R2 URL). Form now posts multipart. `app/api/*`, `lib/server/*`, `backend/apps-script/Code.gs`,
+  `components/LandingPage.jsx`, `.env.example`, `docs/BACKEND-SETUP.md`, dep `aws4fetch`. Tested locally with stand-ins.
 - Always version B (as on salg); deleted Product + Process sections and nav links. `lib/site.js`,
   `app/page.js`, `components/LandingPage.jsx`, `Template.jsx`, `sections/Nav.jsx`. Verified = salg (?v=B).
 - New Vercel URL (team): external-career-page-power-match.vercel.app; rule: no commits/pushes by Claude. `CLAUDE.md`.

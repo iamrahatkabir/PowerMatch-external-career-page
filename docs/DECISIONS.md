@@ -37,3 +37,13 @@
 - Who manages DNS for powermatch.dk? Is the domain already in the Vercel team?
 - Keep salg.powermatch.dk running in parallel? Migrate old submissions?
 - CV retention period (GDPR) and who gets Drive access.
+
+## Backend (2026-12-16, chosen by user)
+- Backend code runs on **Vercel** (Next route handlers); only CV files live in **Cloudflare R2** (private bucket).
+- Sheet rows via **Google Apps Script** web app, protected by a shared secret (`APPS_SCRIPT_SECRET`).
+- CV link in the sheet = **secret signed link** (`/api/cv?k&s`, HMAC with `CV_LINK_SECRET`, no expiry;
+  each click → 5-min R2 URL). Anyone with a link can open that CV — same level as old Supabase setup.
+- Form posts **multipart** (raw file) so 4 MB CVs fit Vercel's 4.5 MB body limit. CV: pdf/doc/docx, max 4 MB.
+- R2 bucket `career-page-external-powermatch-cvs`, **EU jurisdiction** → `R2_ENDPOINT` must be the
+  `.eu.r2.cloudflarestorage.com` address (default address gives 403). Keys verified 2026-12-16.
+- Setup steps for accounts/env vars: `docs/BACKEND-SETUP.md`. Open: GDPR retention period for CVs.
