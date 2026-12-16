@@ -21,9 +21,12 @@ Hosting: the team's Vercel Pro account, deployed from GitHub.
 
 ## Deploy
 - GitHub: `iamrahatkabir/PowerMatch-external-career-page` (HTTPS, creds in macOS keychain; no `gh` CLI).
-- Vercel: project `power-match-external-career-page`, scope `ifty17s-projects`, production branch
-  `main` → every push to main deploys. URL: https://power-match-external-career-page.vercel.app
-- Vercel CLI is installed (`vercel ls power-match-external-career-page --scope ifty17s-projects`).
+- Vercel: moved 2026-12-16 to the team's Vercel Pro account (team/project name: TODO ask user).
+  Production branch `main` → every push to main deploys.
+- Old personal project `power-match-external-career-page` (scope `ifty17s-projects`) still exists
+  and is still linked to the repo → pushes deploy there too until it's deleted/disconnected.
+- Vercel CLI here is logged in as the personal account (not a team member): it can't see the team
+  project. Check team deploys in the Vercel dashboard.
 
 ## Stack
 Next.js 16 (App Router, JavaScript, no TypeScript), React 19, `@vercel/analytics`. Run: `npm run dev`.

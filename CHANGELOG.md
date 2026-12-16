@@ -1,6 +1,9 @@
 # Changelog
 Newest first. One line per change: what + files.
 
+## 2026-12-16
+- Project moved to the team Vercel Pro account (by user); old personal project still linked. `CLAUDE.md`.
+
 ## 2026-12-15
 - Pushed to GitHub (user) → Vercel production deploy verified working. Deploy info in `CLAUDE.md`.
 - Rebuilt front end in Next.js 16: `app/` (layout, page, globals.css), `components/`
